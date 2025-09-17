@@ -1,0 +1,25 @@
+[gd_scene load_steps=2 format=3 uid="uid://ra7hp8agvxe1"]
+
+[ext_resource type="PackedScene" uid="uid://ch1u0bf8m8ylc" path="res://Scene/wind.tscn" id="1_4p71b"]
+
+[node name="Wind 1" type="Node2D"]
+
+[node name="Wind" parent="." instance=ExtResource("1_4p71b")]
+position = Vector2(1701, -118)
+rotation = 3.14159
+scale = Vector2(0.203114, -0.135011)
+
+[node name="Wind2" parent="." instance=ExtResource("1_4p71b")]
+position = Vector2(1748, -138)
+rotation = 3.14159
+scale = Vector2(0.203114, -0.135011)
+
+[node name="Wind3" parent="." instance=ExtResource("1_4p71b")]
+position = Vector2(1798, -106)
+rotation = 3.14159
+scale = Vector2(0.203114, -0.135011)
+
+[node name="Wind4" parent="." instance=ExtResource("1_4p71b")]
+position = Vector2(1715, -163)
+rotation = 3.14159
+scale = Vector2(0.203114, -0.135011)

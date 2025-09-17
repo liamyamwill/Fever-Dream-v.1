@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://c2d43f8esaqgt"]
+
+[ext_resource type="Texture2D" uid="uid://bhyy3but7od6n" path="res://Maps/Cloud.png" id="1_yept5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4eh6k"]
+size = Vector2(123, 13.1579)
+
+[node name="Cloud" type="AnimatableBody2D"]
+
+[node name="Cloud" type="Sprite2D" parent="."]
+z_index = 5
+position = Vector2(5, 137)
+scale = Vector2(0.392989, 0.280574)
+texture = ExtResource("1_yept5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+texture_filter = 1
+position = Vector2(2.5, 141)
+scale = Vector2(1, 1.52)
+shape = SubResource("RectangleShape2D_4eh6k")

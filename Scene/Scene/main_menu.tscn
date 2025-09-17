@@ -1,0 +1,139 @@
+[gd_scene load_steps=14 format=3 uid="uid://bl7ft4xn3xl6x"]
+
+[ext_resource type="Texture2D" uid="uid://co0uukwsawj0p" path="res://Scene/Scene/FEVER BG.png" id="2_oqads"]
+[ext_resource type="Texture2D" uid="uid://b6x46cchkjpyb" path="res://Scene/Scene/BUTTON.png" id="4_hptlk"]
+[ext_resource type="PackedScene" uid="uid://bar2bhy1mtejr" path="res://Scene/color_rect.tscn" id="4_kqsxi"]
+[ext_resource type="Texture2D" uid="uid://dk2bhc30lcpba" path="res://Scene/Scene/FEVER (1).png" id="6_oqads"]
+
+[sub_resource type="GDScript" id="GDScript_pvidh"]
+script/source = "extends Control
+
+var button_type = null
+
+func _on_start_pressed() -> void:
+	button_type = \"start\"
+	$FadeTransition.show()
+	$FadeTransition/Timer.start()
+	$FadeTransition/AnimationPlayer.play(\"fade_out\")
+	
+func _on_start2_pressed() -> void:
+	button_type = \"time\"
+	get_tree().change_scene_to_file(\"res://Cutscenes/cutscene_3.tscn\")
+
+func _on_option_pressed() -> void:
+	button_type = \"time\"
+	get_tree().change_scene_to_file(\"res://Scene/speedrun_cut.tscn\")
+
+
+func _on_exit_pressed() -> void:
+	get_tree().quit()
+
+
+func _on_timer_timeout() -> void:
+	if button_type == \"start\":
+		get_tree().change_scene_to_file(\"res://Cutscenes/Cutscene 1.tscn\")
+	elif Input.is_action_just_pressed(\"interact\"):
+		get_tree().change_scene_to_file(\"res://Cutscenes/Cutscene 1.tscn\")
+		
+	elif button_type == \"options\":
+		pass
+"
+
+[sub_resource type="Shader" id="Shader_6vrni"]
+code = "shader_type canvas_item;
+
+void vertex() {
+	UV.x += TIME * .05;
+
+}
+"
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_s2f1d"]
+shader = SubResource("Shader_6vrni")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kqsxi"]
+texture = ExtResource("6_oqads")
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oqads"]
+atlas = ExtResource("4_hptlk")
+region = Rect2(112.026, 511.659, 300.08, 95.1867)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s2f1d"]
+atlas = ExtResource("4_hptlk")
+region = Rect2(117.679, 326.152, 289.508, 85.871)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejkra"]
+atlas = ExtResource("4_hptlk")
+region = Rect2(113.611, 320.945, 296.37, 91.3954)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pvidh"]
+atlas = ExtResource("4_hptlk")
+region = Rect2(111.659, 613.354, 299.174, 92.5621)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hptlk"]
+atlas = ExtResource("4_hptlk")
+region = Rect2(111.708, 418.958, 296.45, 89.5401)
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_pvidh")
+
+[node name="BG" type="TextureRect" parent="."]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_s2f1d")
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+scale = Vector2(1.66537, 0.678745)
+texture = ExtResource("2_oqads")
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 0
+offset_top = 1.0
+offset_right = 1284.0
+offset_bottom = 721.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_kqsxi")
+
+[node name="START" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 337.0
+offset_right = 437.0
+offset_bottom = 421.0
+scale = Vector2(0.757881, 0.757881)
+texture_normal = SubResource("AtlasTexture_oqads")
+texture_pressed = SubResource("AtlasTexture_s2f1d")
+texture_hover = SubResource("AtlasTexture_ejkra")
+
+[node name="OPTION" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 143.0
+offset_top = 431.0
+offset_right = 436.0
+offset_bottom = 517.0
+scale = Vector2(0.759053, 0.759053)
+texture_normal = SubResource("AtlasTexture_pvidh")
+texture_pressed = SubResource("AtlasTexture_hptlk")
+texture_hover = SubResource("AtlasTexture_hptlk")
+
+[node name="EXIT" type="TextureButton" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="FadeTransition" parent="." instance=ExtResource("4_kqsxi")]
+visible = false
+layout_mode = 0
+
+[node name="Timer" type="Timer" parent="FadeTransition"]
+wait_time = 2.5
+
+[connection signal="pressed" from="START" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="OPTION" to="." method="_on_option_pressed"]
+[connection signal="pressed" from="EXIT" to="." method="_on_exit_pressed"]
+[connection signal="timeout" from="FadeTransition/Timer" to="." method="_on_timer_timeout"]

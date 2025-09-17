@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://86gnrl7fasmf"]
+
+[ext_resource type="Texture2D" uid="uid://cof5q5vcptpay" path="res://Maps/Map Assets - Fons/GandalfHardcore FREE Platformer Assets/GandalfHardcore FREE Platformer Assets/hot air balloon.png" id="1_icmnv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_r07ab"]
+size = Vector2(4, 0)
+
+[node name="Area2D" type="Area2D"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 16)
+shape = SubResource("RectangleShape2D_r07ab")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("1_icmnv")
